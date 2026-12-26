@@ -1,0 +1,37 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "8a7af9aa5c6cf4dea3cb0ed82b1b63ba"
+name = "QuickBill"
+application_url = "https://hasslexh.github.io/quickbill-shopify/"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+
+[access_scopes]
+scopes = "read_orders"
+
+[auth]
+redirect_urls = [
+  "https://hasslexh.github.io/quickbill-shopify/",
+  "https://proofflow-api-production.up.railway.app/auth/callback"
+]
+
+[webhooks]
+api_version = "2026-10"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/uninstalled" ]
+  uri = "https://proofflow-api-production.up.railway.app/webhooks/app/uninstalled"
+
+  [[webhooks.subscriptions]]
+  compliance_topics = [ "customers/data_request" ]
+  uri = "https://proofflow-api-production.up.railway.app/webhooks/customers/data_request"
+
+  [[webhooks.subscriptions]]
+  compliance_topics = [ "customers/redact" ]
+  uri = "https://proofflow-api-production.up.railway.app/webhooks/customers/redact"
+
+  [[webhooks.subscriptions]]
+  compliance_topics = [ "shop/redact" ]
+  uri = "https://proofflow-api-production.up.railway.app/webhooks/shop/redact"
